@@ -1,0 +1,1243 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Event sheet 3</name>
+    <events>
+        <variable constant="0" name="chegou" sid="769312213984075" static="0" type="number">0</variable>
+        <comment>FASE 3 - MÚSICA E NARRATIVA. Constantes para ajustar sem mexer nos eventos.</comment>
+        <variable comment="Volume das músicas da Fase 3 em dB." constant="1" name="VOLUME_MUSICA_F3" sid="252389455696668" static="0" type="number">-2</variable>
+        <variable comment="Segundos que cada pensamento fica na tela." constant="1" name="DURACAO_PENS_F3" sid="980918337119190" static="0" type="number">3.2</variable>
+        <variable comment="Posição X em que Eurídice fala com Orfeu pela 1ª vez." constant="1" name="X_APOIO_F3" sid="759813985845107" static="0" type="number">700</variable>
+        <variable comment="Posição X em que a dúvida começa: a música esvazia e Orfeu começa a duvidar." constant="1" name="X_DUVIDA_F3" sid="671622806670527" static="0" type="number">1500</variable>
+        <variable constant="1" name="X_ESCURO_INICIO_F3" sid="797197477772902" static="0" type="number">300</variable>
+        <variable constant="1" name="X_ESCURO_FIM_F3" sid="614992664860255" static="0" type="number">2500</variable>
+        <variable constant="1" name="ESCURO_MAX_F3" sid="604701728666252" static="0" type="number">80</variable>
+        <variable constant="1" name="X_EURIDICE_SOME_INICIO_F3" sid="869189984306802" static="0" type="number">1500</variable>
+        <variable constant="1" name="X_EURIDICE_SOME_FIM_F3" sid="630533890837150" static="0" type="number">2300</variable>
+        <variable constant="1" name="ESCURO_FINAL_RUIM_F3" sid="369447804520220" static="0" type="number">85</variable>
+        <variable constant="1" name="DURACAO_FADE_F3" sid="975770096881300" static="0" type="number">1.5</variable>
+        <variable constant="1" name="VOLUME_TENSAO_MIN_F3" sid="875655141117857" static="0" type="number">-30</variable>
+        <variable constant="1" name="VOLUME_TENSAO_MAX_F3" sid="339527281641332" static="0" type="number">-4</variable>
+        <variable constant="1" name="ATRASO_FRASES_FINAL_F3" sid="868415906176144" static="0" type="number">2</variable>
+        <variable constant="1" name="DURACAO_FRASE_FINAL_F3" sid="719717908693839" static="0" type="number">3</variable>
+        <comment>Falas separadas por | . ENTER avança.</comment>
+        <variable constant="1" name="FALAS_F3_INTRO" sid="539557312701899" static="0" type="text">Narrador: Hades cumpriu a sua palavra. Os portões se abriram, e o caminho de volta apareceu diante deles.|Eurídice: Vá na frente, Orfeu. Você não precisa me ver para saber que eu estou aqui.|Orfeu: Então vamos para casa. Para a luz.|Dica: Use → para andar e ↑ para pular. Siga sempre em frente até a luz da saída.</variable>
+        <variable constant="1" name="PENS_F3_APOIO" sid="267236611916420" static="0" type="text">Eurídice: Estou logo atrás de você. Continue andando.</variable>
+        <variable constant="1" name="PENS_F3_DUVIDA" sid="523342886272492" static="0" type="text">Orfeu: Está tão silencioso...|Orfeu: E se Hades estiver me enganando?|Orfeu: E se ela nem estiver mais aí?</variable>
+        <variable constant="1" name="PENS_F3_SILENCIO" sid="538366292908046" static="0" type="text">Orfeu: Não escuto mais os passos dela...|Orfeu: Não. Eu prometi confiar. Não vou olhar para trás.</variable>
+        <variable constant="1" name="FALAS_F3_FINAL" sid="128802161455215" static="0" type="text">Narrador: E Orfeu não olhou para trás. Nem uma única vez.|Eurídice: Orfeu... eu estive aqui o tempo todo.|Orfeu: Eu sei. Eu escolhi acreditar.|Narrador: Dizem que essa história sempre termina do mesmo jeito. Mas, toda vez que alguém a canta de novo, ela pode terminar diferente.</variable>
+        <variable constant="1" name="FRASES_FINAL_RUIM_F3" sid="979555726185525" static="0" type="text">Eu a vi ali, bem na minha frente... desaparecendo.|Ela estava lá. Esteve comigo o tempo todo.|E eu não confiei no nosso amor.</variable>
+        <variable constant="1" name="MSG_FIM_RUIM_F3" sid="534154593302048" static="0" type="text">Parabéns... você conseguiu o pior final.||Pressione ENTER para cantar de novo.</variable>
+        <variable constant="1" name="MSG_FIM_FELIZ_F3" sid="608766929864726" static="0" type="text">Orfeu e Eurídice voltaram juntos para a luz.|Parabéns! Você conseguiu o final feliz.||Obrigado por jogar Way Down Hadestown: Para Cantar Novamente!|Pressione ENTER para cantar de novo.</variable>
+        <variable comment="dialogo &gt; jogando &gt; olhou (recomeça) ou final" constant="0" name="estadoF3" sid="635953981097746" static="0" type="text">jogando</variable>
+        <variable constant="0" name="falasF3" sid="868757604029750" static="0" type="text"></variable>
+        <variable constant="0" name="idxFalaF3" sid="606811740155394" static="0" type="number">0</variable>
+        <variable constant="0" name="introVistaF3" sid="660210285578872" static="0" type="number">0</variable>
+        <variable comment="1 enquanto a música principal da Fase 3 está tocando." constant="0" name="musicaF3" sid="796487236702792" static="0" type="number">0</variable>
+        <variable comment="1 depois que a dúvida começou nesta tentativa." constant="0" name="duvidaF3" sid="292229013484803" static="0" type="number">0</variable>
+        <variable constant="0" name="pensF3" sid="765699116998545" static="0" type="text"></variable>
+        <variable constant="0" name="idxPensF3" sid="333047157204930" static="0" type="number">0</variable>
+        <variable constant="0" name="timerPensF3" sid="801820993333188" static="0" type="number">0</variable>
+        <variable constant="0" name="pensApoioF3" sid="616582931401726" static="0" type="number">0</variable>
+        <variable constant="0" name="pensSilencioF3" sid="362704243993483" static="0" type="number">0</variable>
+        <variable constant="0" name="tensaoF3" sid="452444921315846" static="0" type="number">0</variable>
+        <variable constant="0" name="tempoFimF3" sid="932343966438014" static="0" type="number">0</variable>
+        <variable constant="0" name="idxFinalF3" sid="942085960453200" static="0" type="number">0</variable>
+        <variable constant="0" name="textoFinalF3" sid="780173154431068" static="0" type="text"></variable>
+        <variable constant="0" name="fimProntoF3" sid="864840132528004" static="0" type="number">0</variable>
+        <event-block sid="584480096516000">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="376193475297283" type="System" />
+            </conditions>
+            <actions>
+                <action behavior="Pin" id="0" name="Pin to object" sid="494912093086320" type="ORFEU">
+                    <param id="0" name="Pin to">colisaoOrfeuJogavel</param>
+                    <param id="1" name="Mode">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="683017185512299">
+            <conditions>
+                <condition id="1" name="Is overlapping another object" sid="593045962301590" type="EURIDICE">
+                    <param id="0" name="Object">paradaEuridice</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="373657047468073" type="EURIDICE">
+                    <param id="0" name="Instance variable">seguindo</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="317442780865431" type="System">
+                    <param id="0" name="Variable">chegou</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="4" name="Set animation" sid="668315274016877" type="EURIDICE">
+                    <param id="0" name="Animation">&quot;parado&quot;</param>
+                    <param id="1" name="From">1</param>
+                </action>
+                <action id="2" name="Stop" sid="711931218100532" type="EURIDICE" />
+                <action behavior="Platform" id="0" name="Set ignoring input" sid="656932010928932" type="EURIDICE">
+                    <param id="0" name="Input">1</param>
+                </action>
+                <action behavior="Platform" id="8" name="Set vector X" sid="531937339641192" type="EURIDICE">
+                    <param id="0" name="Vector X">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="874767003335074">
+            <conditions>
+                <condition id="-7" name="Compare instance variable" sid="637506495619089" type="EURIDICE">
+                    <param id="0" name="Instance variable">seguindo</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">1</param>
+                </condition>
+                <condition id="-14" name="Compare variable" sid="671058441455139" type="System">
+                    <param id="0" name="Variable">chegou</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-1" name="Set X" sid="796504098537967" type="EURIDICE">
+                    <param id="0" name="X">ORFEU.X -100</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="979584395009604">
+            <conditions>
+                <condition behavior="Platform" id="2" name="Is on floor" sid="512774890341316" type="colisaoOrfeuJogavel" />
+                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="217863228871239" type="colisaoOrfeuJogavel">
+                    <param id="0" name="Instance variable">levouDano</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="317895335513201">
+                    <conditions>
+                        <condition behavior="Platform" id="0" name="Is moving" sid="178887218673186" type="colisaoOrfeuJogavel" />
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="548534366331810" type="colisaoOrfeuJogavel">
+                            <param id="0" name="Instance variable">levouDano</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="553009452661755" type="ORFEU">
+                            <param id="0" name="Animation">&quot;andando&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="687719790220385">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="914897072385065" type="System">
+                                    <param id="0" name="Variable">chegou</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="916256149579204" type="EURIDICE">
+                                    <param id="0" name="Animation">&quot;andando&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="748867580776861">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="140180752005422" type="System" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="675807865491273">
+                            <conditions>
+                                <condition behavior="Platform" id="0" inverted="1" name="Is moving" sid="376576023234997" type="colisaoOrfeuJogavel" />
+                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="173957204954089" type="colisaoOrfeuJogavel">
+                                    <param id="0" name="Instance variable">levouDano</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="361591282202920" type="ORFEU">
+                                    <param id="0" name="Animation">&quot;parado&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="151449402385155">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="312739647854364" type="System">
+                                            <param id="0" name="Variable">chegou</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">0</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="4" name="Set animation" sid="177698376236468" type="EURIDICE">
+                                            <param id="0" name="Animation">&quot;parado&quot;</param>
+                                            <param id="1" name="From">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="119115765485023">
+            <conditions>
+                <condition id="-22" name="Else" sid="228741143287077" type="System" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="458331084876271">
+                    <conditions>
+                        <condition behavior="Platform" id="2" inverted="1" name="Is on floor" sid="718991017475925" type="colisaoOrfeuJogavel" />
+                        <condition behavior="Platform" id="3" name="Is jumping" sid="554761402979052" type="colisaoOrfeuJogavel" />
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="705356947674162" type="colisaoOrfeuJogavel">
+                            <param id="0" name="Instance variable">levouDano</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="678420039211510" type="ORFEU">
+                            <param id="0" name="Animation">&quot;pulando&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="328217108929455">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="736916204842965" type="System">
+                                    <param id="0" name="Variable">chegou</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="156412376075520" type="EURIDICE">
+                                    <param id="0" name="Animation">&quot;pulando&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="423889564337154">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="900382954639509" type="Keyboard">
+                    <param id="0" name="Key">37</param>
+                </condition>
+                <condition id="-14" name="Compare variable" sid="716263681003175" type="System">
+                    <param id="0" name="Variable">estadoF3</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">&quot;jogando&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="7" name="Set mirrored" sid="138450261600363" type="ORFEU">
+                    <param id="0" name="State">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="828715055850488" type="System">
+                    <param id="0" name="Variable">estadoF3</param>
+                    <param id="1" name="Value">&quot;olhou&quot;</param>
+                </action>
+                <action behavior="Platform" id="0" name="Set ignoring input" sid="295193041355043" type="colisaoOrfeuJogavel">
+                    <param id="0" name="Input">1</param>
+                </action>
+                <action behavior="Platform" id="8" name="Set vector X" sid="829839691931668" type="colisaoOrfeuJogavel">
+                    <param id="0" name="Vector X">0</param>
+                </action>
+                <action id="6" name="Stop" sid="154257630276043" type="Audio">
+                    <param id="0" name="Tag">&quot;fase3&quot;</param>
+                </action>
+                <action id="6" name="Stop" sid="821536272344987" type="Audio">
+                    <param id="0" name="Tag">&quot;duvida&quot;</param>
+                </action>
+                <action id="6" name="Stop" sid="455277687276897" type="Audio">
+                    <param id="0" name="Tag">&quot;tensao&quot;</param>
+                </action>
+                <action id="-9" name="Set value" sid="654204208416131" type="System">
+                    <param id="0" name="Variable">tensaoF3</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="644752986715315" type="System">
+                    <param id="0" name="Variable">musicaF3</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="7" name="Play (by name)" sid="864073440478732" type="Audio">
+                    <param id="0" name="Folder">0</param>
+                    <param id="1" name="Audio file name">&quot;sfx_corda_partida&quot;</param>
+                    <param id="3" name="Loop">0</param>
+                    <param id="4" name="Volume">0</param>
+                    <param id="2" name="Tag (optional)">&quot;corda&quot;</param>
+                </action>
+                <action id="-3" name="Set position" sid="113432584516189" type="EURIDICE">
+                    <param id="0" name="X">ORFEU.X - 100</param>
+                    <param id="1" name="Y">ORFEU.Y</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="123050564705227" type="EURIDICE">
+                    <param id="0" name="Opacity">100</param>
+                </action>
+                <action id="-9" name="Set value" sid="826936654400995" type="System">
+                    <param id="0" name="Variable">pensF3</param>
+                    <param id="1" name="Value">&quot;&quot;</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="346262815910931" type="System">
+                    <param id="0" name="Layer">&quot;MENSAGEM&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="309426231914787" type="System">
+                    <param id="0" name="Layer">&quot;FINAL&quot;</param>
+                    <param id="1" name="Visibility">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="865526730757540">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="918976298577510" type="Keyboard">
+                    <param id="0" name="Key">39</param>
+                </condition>
+                <condition id="-14" name="Compare variable" sid="684718246931682" type="System">
+                    <param id="0" name="Variable">estadoF3</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">&quot;jogando&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="7" name="Set mirrored" sid="945924563365389" type="ORFEU">
+                    <param id="0" name="State">1</param>
+                </action>
+                <action id="7" name="Set mirrored" sid="402976430671421" type="EURIDICE">
+                    <param id="0" name="State">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="414087153491191">
+            <conditions>
+                <condition id="1" name="Is overlapping another object" sid="163348793728400" type="colisaoOrfeuJogavel">
+                    <param id="0" name="Object">espinhos</param>
+                </condition>
+                <condition behavior="Flash" id="0" inverted="1" name="Is flashing" sid="455137778132788" type="ORFEU" />
+                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="318371724275371" type="colisaoOrfeuJogavel">
+                    <param id="0" name="Instance variable">levouDano</param>
+                </condition>
+                <condition id="-14" name="Compare variable" sid="234812163319326" type="System">
+                    <param id="0" name="Variable">energia</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-11" name="Subtract from" sid="931343608880113" type="System">
+                    <param id="0" name="Variable">energia</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-13" name="Set boolean" sid="846767222333202" type="colisaoOrfeuJogavel">
+                    <param id="0" name="Instance variable">levouDano</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action behavior="Flash" id="0" name="Flash" sid="798887078701161" type="ORFEU">
+                    <param id="0" name="&apos;On&apos; time">0.1</param>
+                    <param id="1" name="&apos;Off&apos; time">0.1</param>
+                    <param id="2" name="Duration">1.0</param>
+                </action>
+                <action id="4" name="Set animation" sid="284874937851896" type="ORFEU">
+                    <param id="0" name="Animation">&quot;parado&quot;</param>
+                    <param id="1" name="From">1</param>
+                </action>
+                <action id="-16" name="Wait" sid="796754724963193" type="System">
+                    <param id="0" name="Seconds">1.0</param>
+                </action>
+                <action id="-13" name="Set boolean" sid="896418295987624" type="colisaoOrfeuJogavel">
+                    <param id="0" name="Instance variable">levouDano</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="143994837163634">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="331313689611123" type="System" />
+            </conditions>
+            <actions>
+                <action id="5" name="Set frame" sid="350380675484301" type="VIDA">
+                    <param id="0" name="Frame number">energia</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="526851100317485">
+            <conditions>
+                <condition id="-14" name="Compare variable" sid="226413745419615" type="System">
+                    <param id="0" name="Variable">energia</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">0</param>
+                </condition>
+                <condition id="-14" name="Compare variable" sid="299241246651988" type="System">
+                    <param id="0" name="Variable">estadoF3</param>
+                    <param id="1" name="Comparison">1</param>
+                    <param id="2" name="Value">&quot;olhou&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-26" name="Restart layout" sid="120540078495010" type="System" />
+            </actions>
+        </event-block>
+        <event-block sid="332106753789340">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="498399097663552" type="System" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="724601447788126" type="System">
+                    <param id="0" name="Variable">energia</param>
+                    <param id="1" name="Value">3</param>
+                </action>
+                <action id="-9" name="Set value" sid="968481060074829" type="System">
+                    <param id="0" name="Variable">chegou</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="218217542768698">
+            <conditions>
+                <condition id="6" name="On frame changed" sid="698806866807960" type="ORFEU" />
+                <condition id="2" name="Is playing" sid="708285349592712" type="ORFEU">
+                    <param id="0" name="Animation">&quot;andando&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="271303908640757">
+                    <conditions>
+                        <condition id="3" name="Compare frame" sid="723763394331174" type="ORFEU">
+                            <param id="0" name="Comparison">0</param>
+                            <param id="1" name="Number">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="6" name="Stop" sid="314363236753290" type="Audio">
+                            <param id="0" name="Tag">&quot;footstep_concrete_000&quot;</param>
+                        </action>
+                        <action id="7" name="Play (by name)" sid="110822421277989" type="Audio">
+                            <param id="0" name="Folder">1</param>
+                            <param id="1" name="Audio file name">&quot;footstep_concrete_000&quot;</param>
+                            <param id="3" name="Loop">0</param>
+                            <param id="4" name="Volume">-10</param>
+                            <param id="2" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="124794642122952">
+                    <conditions>
+                        <condition id="3" name="Compare frame" sid="743626569286255" type="ORFEU">
+                            <param id="0" name="Comparison">0</param>
+                            <param id="1" name="Number">2</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="6" name="Stop" sid="315134970307413" type="Audio">
+                            <param id="0" name="Tag">&quot;footstep_concrete_002&quot;</param>
+                        </action>
+                        <action id="7" name="Play (by name)" sid="787286458485599" type="Audio">
+                            <param id="0" name="Folder">1</param>
+                            <param id="1" name="Audio file name">&quot;footstep_concrete_002&quot;</param>
+                            <param id="3" name="Loop">0</param>
+                            <param id="4" name="Volume">-10</param>
+                            <param id="2" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="661825264350501">
+            <conditions>
+                <condition id="1" name="Is overlapping another object" sid="234460572923141" type="colisaoOrfeuJogavel">
+                    <param id="0" name="Object">zonaMorte</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="972169178300573" type="System">
+                    <param id="0" name="Variable">energia</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="605703370987867">
+            <conditions>
+                <condition id="1" name="Is overlapping another object" sid="926929813808381" type="EURIDICE">
+                    <param id="0" name="Object">zonaMorte</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="639143219975429" type="System">
+                    <param id="0" name="Variable">energia</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="368086513326228">
+            <conditions>
+                <condition id="6" name="On frame changed" sid="700808723306964" type="EURIDICE" />
+                <condition id="2" name="Is playing" sid="554646896144660" type="EURIDICE">
+                    <param id="0" name="Animation">&quot;andando&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="277112213201371">
+                    <conditions>
+                        <condition id="3" name="Compare frame" sid="874601601176163" type="EURIDICE">
+                            <param id="0" name="Comparison">0</param>
+                            <param id="1" name="Number">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="6" name="Stop" sid="896733575380069" type="Audio">
+                            <param id="0" name="Tag">&quot;footstep_concrete_001&quot;</param>
+                        </action>
+                        <action id="7" name="Play (by name)" sid="235263646071506" type="Audio">
+                            <param id="0" name="Folder">1</param>
+                            <param id="1" name="Audio file name">&quot;footstep_concrete_001&quot;</param>
+                            <param id="3" name="Loop">0</param>
+                            <param id="4" name="Volume">-10</param>
+                            <param id="2" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-group description="" sid="451498322108165" title="Fase 3 - Música e narrativa">
+            <sub-events>
+                <comment>Ao entrar (ou recomeçar) a fase: a música principal volta do início se tiver sido interrompida; a introdução aparece só na 1ª vez.</comment>
+                <event-block sid="219707739707900">
+                    <conditions>
+                        <condition id="-2" name="On start of layout" sid="611289565465186" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-4" name="Set layer visible" sid="472045725252483" type="System">
+                            <param id="0" name="Layer">&quot;DIALOGO&quot;</param>
+                            <param id="1" name="Visibility">0</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="713683859478891" type="System">
+                            <param id="0" name="Layer">&quot;MENSAGEM&quot;</param>
+                            <param id="1" name="Visibility">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="305422575174704" type="System">
+                            <param id="0" name="Variable">pensF3</param>
+                            <param id="1" name="Value">&quot;&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="130610065267954" type="System">
+                            <param id="0" name="Variable">duvidaF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="495979478097328" type="System">
+                            <param id="0" name="Variable">pensApoioF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="873672052680212" type="System">
+                            <param id="0" name="Variable">pensSilencioF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="6" name="Stop" sid="991491639909806" type="Audio">
+                            <param id="0" name="Tag">&quot;musica&quot;</param>
+                        </action>
+                        <action id="6" name="Stop" sid="343806130876536" type="Audio">
+                            <param id="0" name="Tag">&quot;duvida&quot;</param>
+                        </action>
+                        <action id="6" name="Stop" sid="798937679077266" type="Audio">
+                            <param id="0" name="Tag">&quot;final&quot;</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="675872710363992" type="System">
+                            <param id="0" name="Layer">&quot;FINAL&quot;</param>
+                            <param id="1" name="Visibility">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="656058040497608" type="System">
+                            <param id="0" name="Variable">tempoFimF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="592475471233096" type="System">
+                            <param id="0" name="Variable">idxFinalF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="378142914865465" type="System">
+                            <param id="0" name="Variable">textoFinalF3</param>
+                            <param id="1" name="Value">&quot;&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="842594810314160" type="System">
+                            <param id="0" name="Variable">fimProntoF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="685335266160114">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="976979876753393" type="System">
+                                    <param id="0" name="Variable">tensaoF3</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="7" name="Play (by name)" sid="693345490245444" type="Audio">
+                                    <param id="0" name="Folder">0</param>
+                                    <param id="1" name="Audio file name">&quot;musica_fase3_tensao&quot;</param>
+                                    <param id="3" name="Loop">1</param>
+                                    <param id="4" name="Volume">VOLUME_TENSAO_MIN_F3</param>
+                                    <param id="2" name="Tag (optional)">&quot;tensao&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="617752931686716" type="System">
+                                    <param id="0" name="Variable">tensaoF3</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="741574545733413">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="415786250721546" type="System">
+                                    <param id="0" name="Variable">musicaF3</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="7" name="Play (by name)" sid="945827476612232" type="Audio">
+                                    <param id="0" name="Folder">0</param>
+                                    <param id="1" name="Audio file name">&quot;musica_fase3_retorno&quot;</param>
+                                    <param id="3" name="Loop">1</param>
+                                    <param id="4" name="Volume">VOLUME_MUSICA_F3</param>
+                                    <param id="2" name="Tag (optional)">&quot;fase3&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="922999778011959" type="System">
+                                    <param id="0" name="Variable">musicaF3</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="219383646580513">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="733689330513812" type="System">
+                                    <param id="0" name="Variable">introVistaF3</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="854699919834981" type="System">
+                                    <param id="0" name="Variable">estadoF3</param>
+                                    <param id="1" name="Value">&quot;dialogo&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="249316924905472" type="System">
+                                    <param id="0" name="Variable">falasF3</param>
+                                    <param id="1" name="Value">FALAS_F3_INTRO</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="979936155484371" type="System">
+                                    <param id="0" name="Variable">idxFalaF3</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                                <action id="-4" name="Set layer visible" sid="208569315945799" type="System">
+                                    <param id="0" name="Layer">&quot;DIALOGO&quot;</param>
+                                    <param id="1" name="Visibility">1</param>
+                                </action>
+                                <action behavior="Platform" id="0" name="Set ignoring input" sid="590953222830953" type="colisaoOrfeuJogavel">
+                                    <param id="0" name="Input">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="827267608927431">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="168035222076889" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="501105961170521" type="System">
+                                    <param id="0" name="Variable">estadoF3</param>
+                                    <param id="1" name="Value">&quot;jogando&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <comment>Mostra a fala atual enquanto há diálogo na tela.</comment>
+                <event-block sid="904136653916718">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="613462394299354" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="804506093703505" type="txtFala">
+                            <param id="0" name="Text">tokenat(falasF3, idxFalaF3, &quot;|&quot;)</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="350600750121759">
+                    <conditions>
+                        <condition id="0" name="On key pressed" sid="448977051742263" type="Keyboard">
+                            <param id="0" name="Key">13</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="847469330309162" type="System">
+                            <param id="0" name="Variable">fimProntoF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="600554738945958" type="System">
+                            <param id="0" name="Variable">tentativa</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="693629420666347" type="System">
+                            <param id="0" name="Variable">introVistaF1</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="690758993077168" type="System">
+                            <param id="0" name="Variable">introVistaF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="206471449648182" type="System">
+                            <param id="0" name="Variable">pensMeioF1</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="341316379099450" type="System">
+                            <param id="0" name="Variable">pensFundoF1</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="105524321518135" type="System">
+                            <param id="0" name="Variable">musicaF1</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="204844247693502" type="System">
+                            <param id="0" name="Variable">musicaF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="6" name="Stop" sid="205686788620915" type="Audio">
+                            <param id="0" name="Tag">&quot;final&quot;</param>
+                        </action>
+                        <action id="-25" name="Go to layout (by name)" sid="731831289549701" type="System">
+                            <param id="0" name="Layout">&quot;Menu&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>ENTER: próxima fala; na última, faz o que vem depois conforme o estado.</comment>
+                <event-block sid="521253340729796">
+                    <conditions>
+                        <condition id="0" name="On key pressed" sid="142797696164299" type="Keyboard">
+                            <param id="0" name="Key">13</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="555081526560052" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="976284690652460" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;olhou&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="817695208927305" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;fimFeliz&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="579771308951549">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="784305611853165" type="System">
+                                    <param id="0" name="First value">idxFalaF3</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">tokencount(falasF3, &quot;|&quot;) - 1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Add to" sid="768847593222033" type="System">
+                                    <param id="0" name="Variable">idxFalaF3</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="234479198750798">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="861020870498159" type="System" />
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="115616771151861">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="453027012839838" type="System">
+                                            <param id="0" name="Variable">estadoF3</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;dialogo&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="762152001844139" type="System">
+                                            <param id="0" name="Variable">estadoF3</param>
+                                            <param id="1" name="Value">&quot;jogando&quot;</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="171961478645174" type="System">
+                                            <param id="0" name="Variable">introVistaF3</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="-4" name="Set layer visible" sid="281708532596283" type="System">
+                                            <param id="0" name="Layer">&quot;DIALOGO&quot;</param>
+                                            <param id="1" name="Visibility">0</param>
+                                        </action>
+                                        <action behavior="Platform" id="0" name="Set ignoring input" sid="388369519598620" type="colisaoOrfeuJogavel">
+                                            <param id="0" name="Input">0</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="454628364252467">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="448936126717435" type="System">
+                                            <param id="0" name="Variable">estadoF3</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;final&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="217892728925768" type="System">
+                                            <param id="0" name="Variable">estadoF3</param>
+                                            <param id="1" name="Value">&quot;fimFeliz&quot;</param>
+                                        </action>
+                                        <action id="-4" name="Set layer visible" sid="221223337749119" type="System">
+                                            <param id="0" name="Layer">&quot;DIALOGO&quot;</param>
+                                            <param id="1" name="Visibility">0</param>
+                                        </action>
+                                        <action id="-16" name="Set opacity" sid="257807552557826" type="escuridao">
+                                            <param id="0" name="Opacity">0</param>
+                                        </action>
+                                        <action id="0" name="Set text" sid="973772397722208" type="txtFim">
+                                            <param id="0" name="Text">&quot;FIM&quot;</param>
+                                        </action>
+                                        <action id="-3" name="Set position" sid="790030553215582" type="txtFim">
+                                            <param id="0" name="X">640</param>
+                                            <param id="1" name="Y">95</param>
+                                        </action>
+                                        <action id="0" name="Set text" sid="518088937961521" type="txtFimSub">
+                                            <param id="0" name="Text">replace(MSG_FIM_FELIZ_F3, &quot;|&quot;, newline)</param>
+                                        </action>
+                                        <action id="-3" name="Set position" sid="286994558717338" type="txtFimSub">
+                                            <param id="0" name="X">640</param>
+                                            <param id="1" name="Y">260</param>
+                                        </action>
+                                        <action id="-4" name="Set layer visible" sid="807687393514803" type="System">
+                                            <param id="0" name="Layer">&quot;FINAL&quot;</param>
+                                            <param id="1" name="Visibility">1</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="565707564827066" type="System">
+                                            <param id="0" name="Variable">fimProntoF3</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <comment>Eurídice incentiva Orfeu no começo do caminho.</comment>
+                <event-block sid="918669254890088">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="664370991887646" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="383252765602750" type="System">
+                            <param id="0" name="Variable">pensApoioF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="428626798631609" type="System">
+                            <param id="0" name="First value">colisaoOrfeuJogavel.X</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">X_APOIO_F3</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="164885601314457" type="System">
+                            <param id="0" name="Variable">pensApoioF3</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="905215037182269" type="System">
+                            <param id="0" name="Variable">pensF3</param>
+                            <param id="1" name="Value">PENS_F3_APOIO</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="416861313895562" type="System">
+                            <param id="0" name="Variable">idxPensF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="472166197459160" type="System">
+                            <param id="0" name="Variable">timerPensF3</param>
+                            <param id="1" name="Value">DURACAO_PENS_F3</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>&quot;Quanto mais perto da luz, mais difícil acreditar&quot;: a música esvazia e a dúvida começa.</comment>
+                <event-block sid="688376699613530">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="965989781757282" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="434325074627865" type="System">
+                            <param id="0" name="Variable">duvidaF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="569091036211644" type="System">
+                            <param id="0" name="First value">colisaoOrfeuJogavel.X</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">X_DUVIDA_F3</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="759334684100846" type="System">
+                            <param id="0" name="Variable">duvidaF3</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="6" name="Stop" sid="122823039429403" type="Audio">
+                            <param id="0" name="Tag">&quot;fase3&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="322304683230589" type="System">
+                            <param id="0" name="Variable">musicaF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="7" name="Play (by name)" sid="163215737550091" type="Audio">
+                            <param id="0" name="Folder">0</param>
+                            <param id="1" name="Audio file name">&quot;musica_fase3_duvida&quot;</param>
+                            <param id="3" name="Loop">1</param>
+                            <param id="4" name="Volume">VOLUME_MUSICA_F3</param>
+                            <param id="2" name="Tag (optional)">&quot;duvida&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="282532298715736" type="System">
+                            <param id="0" name="Variable">pensF3</param>
+                            <param id="1" name="Value">PENS_F3_DUVIDA</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="238133101663824" type="System">
+                            <param id="0" name="Variable">idxPensF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="142013878110886" type="System">
+                            <param id="0" name="Variable">timerPensF3</param>
+                            <param id="1" name="Value">DURACAO_PENS_F3</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Eurídice parou (paradaEuridice): Orfeu não ouve mais os passos dela. É a maior tentação de olhar para trás.</comment>
+                <event-block sid="846011857630131">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="772108067842169" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="440293075500940" type="System">
+                            <param id="0" name="Variable">chegou</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="578244732079645" type="System">
+                            <param id="0" name="Variable">pensSilencioF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="242200260273191" type="System">
+                            <param id="0" name="Variable">pensSilencioF3</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="567581733499366" type="System">
+                            <param id="0" name="Variable">pensF3</param>
+                            <param id="1" name="Value">PENS_F3_SILENCIO</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="524670836081648" type="System">
+                            <param id="0" name="Variable">idxPensF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="974370469931036" type="System">
+                            <param id="0" name="Variable">timerPensF3</param>
+                            <param id="1" name="Value">DURACAO_PENS_F3</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Pensamentos: aparecem no alto da tela por alguns segundos, sem pausar o jogo.</comment>
+                <event-block sid="301879953667837">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="972467714633288" type="System">
+                            <param id="0" name="Variable">pensF3</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-11" name="Subtract from" sid="306562694898360" type="System">
+                            <param id="0" name="Variable">timerPensF3</param>
+                            <param id="1" name="Value">dt</param>
+                        </action>
+                        <action id="0" name="Set text" sid="131995543241902" type="txtAviso">
+                            <param id="0" name="Text">tokenat(pensF3, idxPensF3, &quot;|&quot;)</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="907572657155083" type="System">
+                            <param id="0" name="Layer">&quot;MENSAGEM&quot;</param>
+                            <param id="1" name="Visibility">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="200706647898838">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="709485643463763" type="System">
+                                    <param id="0" name="First value">timerPensF3</param>
+                                    <param id="1" name="Comparison">3</param>
+                                    <param id="2" name="Second value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="118683208076629">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="724761764471112" type="System">
+                                            <param id="0" name="First value">idxPensF3</param>
+                                            <param id="1" name="Comparison">2</param>
+                                            <param id="2" name="Second value">tokencount(pensF3, &quot;|&quot;) - 1</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-10" name="Add to" sid="985636236443392" type="System">
+                                            <param id="0" name="Variable">idxPensF3</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="356990002451452" type="System">
+                                            <param id="0" name="Variable">timerPensF3</param>
+                                            <param id="1" name="Value">DURACAO_PENS_F3</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="805692951964284">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="709280954625775" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="570489954089329" type="System">
+                                            <param id="0" name="Variable">pensF3</param>
+                                            <param id="1" name="Value">&quot;&quot;</param>
+                                        </action>
+                                        <action id="-4" name="Set layer visible" sid="256114823093161" type="System">
+                                            <param id="0" name="Layer">&quot;MENSAGEM&quot;</param>
+                                            <param id="1" name="Visibility">0</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <comment>Chegou à luz sem olhar para trás: Eurídice aparece logo atrás dele e o final começa.</comment>
+                <event-block sid="858185373963865">
+                    <conditions>
+                        <condition id="1" name="Is overlapping another object" sid="142793134210150" type="colisaoOrfeuJogavel">
+                            <param id="0" name="Object">saidaLuz</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="483606143165450" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="685973696870316" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Value">&quot;final&quot;</param>
+                        </action>
+                        <action behavior="Platform" id="0" name="Set ignoring input" sid="936649985048957" type="colisaoOrfeuJogavel">
+                            <param id="0" name="Input">1</param>
+                        </action>
+                        <action behavior="Platform" id="8" name="Set vector X" sid="163339246357395" type="colisaoOrfeuJogavel">
+                            <param id="0" name="Vector X">0</param>
+                        </action>
+                        <action id="6" name="Stop" sid="806904421284056" type="Audio">
+                            <param id="0" name="Tag">&quot;fase3&quot;</param>
+                        </action>
+                        <action id="6" name="Stop" sid="373378869421033" type="Audio">
+                            <param id="0" name="Tag">&quot;duvida&quot;</param>
+                        </action>
+                        <action id="6" name="Stop" sid="958255758124261" type="Audio">
+                            <param id="0" name="Tag">&quot;tensao&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="350806530236210" type="System">
+                            <param id="0" name="Variable">tensaoF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="165637711193131" type="System">
+                            <param id="0" name="Variable">musicaF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="7" name="Play (by name)" sid="349769400114154" type="Audio">
+                            <param id="0" name="Folder">0</param>
+                            <param id="1" name="Audio file name">&quot;musica_final_luz&quot;</param>
+                            <param id="3" name="Loop">0</param>
+                            <param id="4" name="Volume">0</param>
+                            <param id="2" name="Tag (optional)">&quot;final&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="672655201440769" type="System">
+                            <param id="0" name="Variable">pensF3</param>
+                            <param id="1" name="Value">&quot;&quot;</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="269839594507645" type="System">
+                            <param id="0" name="Layer">&quot;MENSAGEM&quot;</param>
+                            <param id="1" name="Visibility">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="939012958792577" type="System">
+                            <param id="0" name="Variable">chegou</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="896314420493348" type="EURIDICE">
+                            <param id="0" name="X">ORFEU.X - 90</param>
+                        </action>
+                        <action id="-16" name="Set opacity" sid="505247241902783" type="EURIDICE">
+                            <param id="0" name="Opacity">100</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="989646430337734" type="EURIDICE">
+                            <param id="0" name="Animation">&quot;parado&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="7" name="Set mirrored" sid="732293199049790" type="EURIDICE">
+                            <param id="0" name="State">1</param>
+                        </action>
+                        <action id="7" name="Set mirrored" sid="410482451612977" type="ORFEU">
+                            <param id="0" name="State">1</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="521904090620631" type="System">
+                            <param id="0" name="Variable">falasF3</param>
+                            <param id="1" name="Value">FALAS_F3_FINAL</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="617089834995575" type="System">
+                            <param id="0" name="Variable">idxFalaF3</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="615166883229142" type="System">
+                            <param id="0" name="Layer">&quot;DIALOGO&quot;</param>
+                            <param id="1" name="Visibility">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="214805186561849">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="348673288751148" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-16" name="Set opacity" sid="528661921154480" type="escuridao">
+                            <param id="0" name="Opacity">ESCURO_MAX_F3 * clamp((colisaoOrfeuJogavel.X - X_ESCURO_INICIO_F3) / (X_ESCURO_FIM_F3 - X_ESCURO_INICIO_F3), 0, 1)</param>
+                        </action>
+                        <action id="-16" name="Set opacity" sid="876710866732098" type="EURIDICE">
+                            <param id="0" name="Opacity">100 * (1 - clamp((colisaoOrfeuJogavel.X - X_EURIDICE_SOME_INICIO_F3) / (X_EURIDICE_SOME_FIM_F3 - X_EURIDICE_SOME_INICIO_F3), 0, 1))</param>
+                        </action>
+                        <action id="3" name="Set volume" sid="765043880919234" type="Audio">
+                            <param id="0" name="Tag">&quot;tensao&quot;</param>
+                            <param id="1" name="dB">lerp(VOLUME_TENSAO_MIN_F3, VOLUME_TENSAO_MAX_F3, clamp((colisaoOrfeuJogavel.X - X_ESCURO_INICIO_F3) / (X_ESCURO_FIM_F3 - X_ESCURO_INICIO_F3), 0, 1))</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="240305969008360">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="789091953163699" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;final&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-16" name="Set opacity" sid="534687369631121" type="escuridao">
+                            <param id="0" name="Opacity">max(escuridao.Opacity - ESCURO_MAX_F3 / DURACAO_FADE_F3 * dt, 0)</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="205844329293122">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="810896812864494" type="System">
+                            <param id="0" name="Variable">estadoF3</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;olhou&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="794906626882802" type="System">
+                            <param id="0" name="Variable">tempoFimF3</param>
+                            <param id="1" name="Value">dt</param>
+                        </action>
+                        <action id="-16" name="Set opacity" sid="385604923799660" type="EURIDICE">
+                            <param id="0" name="Opacity">max(EURIDICE.Opacity - 100 / DURACAO_FADE_F3 * dt, 0)</param>
+                        </action>
+                        <action id="-16" name="Set opacity" sid="220747711483873" type="escuridao">
+                            <param id="0" name="Opacity">min(escuridao.Opacity + ESCURO_FINAL_RUIM_F3 / DURACAO_FADE_F3 * dt, ESCURO_FINAL_RUIM_F3)</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="559324324939961">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="326786015098984" type="System">
+                                    <param id="0" name="First value">idxFinalF3</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">tokencount(FRASES_FINAL_RUIM_F3, &quot;|&quot;)</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="450948635116679" type="System">
+                                    <param id="0" name="First value">tempoFimF3</param>
+                                    <param id="1" name="Comparison">5</param>
+                                    <param id="2" name="Second value">ATRASO_FRASES_FINAL_F3 + idxFinalF3 * DURACAO_FRASE_FINAL_F3</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="869342917658345" type="System">
+                                    <param id="0" name="Variable">textoFinalF3</param>
+                                    <param id="1" name="Value">textoFinalF3 &amp; tokenat(FRASES_FINAL_RUIM_F3, idxFinalF3, &quot;|&quot;) &amp; newline &amp; newline</param>
+                                </action>
+                                <action id="-10" name="Add to" sid="365977232124629" type="System">
+                                    <param id="0" name="Variable">idxFinalF3</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                                <action id="0" name="Set text" sid="839375625357676" type="txtFinalFrase">
+                                    <param id="0" name="Text">textoFinalF3</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="329418005098695">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="454647245770225" type="System">
+                                    <param id="0" name="Variable">fimProntoF3</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="911747633421033" type="System">
+                                    <param id="0" name="First value">tempoFimF3</param>
+                                    <param id="1" name="Comparison">5</param>
+                                    <param id="2" name="Second value">ATRASO_FRASES_FINAL_F3 + tokencount(FRASES_FINAL_RUIM_F3, &quot;|&quot;) * DURACAO_FRASE_FINAL_F3</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Set text" sid="726590491385308" type="txtFim">
+                                    <param id="0" name="Text">&quot;FIM&quot;</param>
+                                </action>
+                                <action id="0" name="Set text" sid="135680527908142" type="txtFimSub">
+                                    <param id="0" name="Text">replace(MSG_FIM_RUIM_F3, &quot;|&quot;, newline)</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="887598590987671" type="System">
+                                    <param id="0" name="Variable">fimProntoF3</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>

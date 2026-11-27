@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Event sheet Menu</name>
+    <events>
+        <variable constant="1" name="TEXTO_COMO_JOGAR" sid="825089960419835" static="0" type="text">FASE 1|Use as SETAS ← → para andar e ↑ para pular. Desça até a porta de Hades e cuidado com os espinhos!||FASE 2|Aperte as SETAS do teclado quando cada nota chegar na linha. Acompanhe o ritmo!||FASE 3|Use → para andar e ↑ para pular. Siga sempre em frente até a luz da saída.||ENTER avança os diálogos.</variable>
+        <variable constant="1" name="ANGULO_FLOR_MENU" sid="627513449040078" static="0" type="number">28</variable>
+        <variable constant="1" name="BALANCO_FLOR_MENU" sid="887876927951737" static="0" type="number">6</variable>
+        <variable constant="1" name="VELOCIDADE_FLOR_MENU" sid="641898209920993" static="0" type="number">90</variable>
+        <variable constant="1" name="OPACIDADE_APAGADA_MENU" sid="932577204909608" static="0" type="number">45</variable>
+        <variable constant="1" name="VOLUME_MUSICA_MENU" sid="648606508698255" static="0" type="number">0</variable>
+        <variable constant="0" name="estadoMenu" sid="631338081615943" static="0" type="text">menu</variable>
+        <variable constant="0" name="opcaoMenu" sid="310480260317433" static="0" type="number">0</variable>
+        <event-block sid="741641325914662">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="641866496258910" type="System" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="173719381191720" type="System">
+                    <param id="0" name="Variable">estadoMenu</param>
+                    <param id="1" name="Value">&quot;menu&quot;</param>
+                </action>
+                <action id="-9" name="Set value" sid="819411491297348" type="System">
+                    <param id="0" name="Variable">opcaoMenu</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="964341825373802" type="System">
+                    <param id="0" name="Layer">&quot;COMO_JOGAR&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="0" name="Set text" sid="201722803613216" type="txtComoJogar">
+                    <param id="0" name="Text">replace(TEXTO_COMO_JOGAR, &quot;|&quot;, newline)</param>
+                </action>
+                <action id="7" name="Play (by name)" sid="792232089914882" type="Audio">
+                    <param id="0" name="Folder">0</param>
+                    <param id="1" name="Audio file name">&quot;trilha_orfeu&quot;</param>
+                    <param id="3" name="Loop">1</param>
+                    <param id="4" name="Volume">VOLUME_MUSICA_MENU</param>
+                    <param id="2" name="Tag (optional)">&quot;menu&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="364413332410556">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="631030967844653" type="System" />
+            </conditions>
+            <actions>
+                <action id="-8" name="Set angle" sid="953881919932252" type="menuFlor">
+                    <param id="0" name="Angle">ANGULO_FLOR_MENU + BALANCO_FLOR_MENU * sin(time * VELOCIDADE_FLOR_MENU)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="611269201567426">
+            <conditions>
+                <condition id="-14" name="Compare variable" sid="969129462370563" type="System">
+                    <param id="0" name="Variable">opcaoMenu</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-16" name="Set opacity" sid="651590201749396" type="menuOpcCantar">
+                    <param id="0" name="Opacity">100</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="428175024696339" type="menuOpcComo">
+                    <param id="0" name="Opacity">OPACIDADE_APAGADA_MENU</param>
+                </action>
+                <action id="-3" name="Set position" sid="681711402290156" type="menuSeletorEsq">
+                    <param id="0" name="X">menuOpcCantar.X - menuOpcCantar.Width / 2</param>
+                    <param id="1" name="Y">menuOpcCantar.Y</param>
+                </action>
+                <action id="-3" name="Set position" sid="602483974692414" type="menuSeletorDir">
+                    <param id="0" name="X">menuOpcCantar.X + menuOpcCantar.Width / 2</param>
+                    <param id="1" name="Y">menuOpcCantar.Y</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="142016580734320">
+            <conditions>
+                <condition id="-14" name="Compare variable" sid="542604064708737" type="System">
+                    <param id="0" name="Variable">opcaoMenu</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">1</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-16" name="Set opacity" sid="404718554656749" type="menuOpcComo">
+                    <param id="0" name="Opacity">100</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="717647391792413" type="menuOpcCantar">
+                    <param id="0" name="Opacity">OPACIDADE_APAGADA_MENU</param>
+                </action>
+                <action id="-3" name="Set position" sid="631404464598420" type="menuSeletorEsq">
+                    <param id="0" name="X">menuOpcComo.X - menuOpcComo.Width / 2</param>
+                    <param id="1" name="Y">menuOpcComo.Y</param>
+                </action>
+                <action id="-3" name="Set position" sid="666285453149917" type="menuSeletorDir">
+                    <param id="0" name="X">menuOpcComo.X + menuOpcComo.Width / 2</param>
+                    <param id="1" name="Y">menuOpcComo.Y</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="127593064964025">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="150843263827989" type="Keyboard">
+                    <param id="0" name="Key">38</param>
+                </condition>
+                <condition id="-14" name="Compare variable" sid="157767814534656" type="System">
+                    <param id="0" name="Variable">estadoMenu</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">&quot;menu&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="751223502625754" type="System">
+                    <param id="0" name="Variable">opcaoMenu</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="823133826359672">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="641660036443740" type="Keyboard">
+                    <param id="0" name="Key">40</param>
+                </condition>
+                <condition id="-14" name="Compare variable" sid="790024277080292" type="System">
+                    <param id="0" name="Variable">estadoMenu</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">&quot;menu&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="849075435834230" type="System">
+                    <param id="0" name="Variable">opcaoMenu</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="293198153523568">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="700618666862203" type="Keyboard">
+                    <param id="0" name="Key">13</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="673777505539028">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="319238983361975" type="System">
+                            <param id="0" name="Variable">estadoMenu</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;comoJogar&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="774744254886107" type="System">
+                            <param id="0" name="Variable">estadoMenu</param>
+                            <param id="1" name="Value">&quot;menu&quot;</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="794050584687327" type="System">
+                            <param id="0" name="Layer">&quot;COMO_JOGAR&quot;</param>
+                            <param id="1" name="Visibility">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="988332037535943">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="574753076750560" type="System" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="467307693018368">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="263398676226944" type="System">
+                                    <param id="0" name="Variable">opcaoMenu</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="6" name="Stop" sid="577378089692435" type="Audio">
+                                    <param id="0" name="Tag">&quot;menu&quot;</param>
+                                </action>
+                                <action id="-25" name="Go to layout (by name)" sid="319831592666360" type="System">
+                                    <param id="0" name="Layout">&quot;Layout 1&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="432738805376984">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="216084945761671" type="System">
+                                    <param id="0" name="Variable">opcaoMenu</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="489947826149979" type="System">
+                                    <param id="0" name="Variable">estadoMenu</param>
+                                    <param id="1" name="Value">&quot;comoJogar&quot;</param>
+                                </action>
+                                <action id="-4" name="Set layer visible" sid="878413341495760" type="System">
+                                    <param id="0" name="Layer">&quot;COMO_JOGAR&quot;</param>
+                                    <param id="1" name="Visibility">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+    </events>
+</c2eventsheet>

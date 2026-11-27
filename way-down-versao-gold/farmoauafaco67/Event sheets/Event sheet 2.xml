@@ -1,0 +1,1015 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Event sheet 2</name>
+    <events>
+        <comment>CONSTANTES DE BALANCEAMENTO - edite aqui para ajustar a fase (não precisa mexer nos eventos).</comment>
+        <variable comment="Batidas por minuto da música. 1 passo da partitura = 1 batida." constant="1" name="BPM" sid="954158430656822" static="0" type="number">90</variable>
+        <variable comment="Passos (batidas) de introdução antes da 1ª nota da partitura." constant="1" name="PASSOS_INTRO" sid="747774671128303" static="0" type="number">2</variable>
+        <variable comment="Calibração em segundos: positivo atrasa as notas, negativo adianta (compensa latência do áudio)." constant="1" name="AJUSTE_AUDIO" sid="475432728597638" static="0" type="number">0</variable>
+        <variable comment="Segundos que uma seta leva do topo da tela até a linha de acerto (quanto menor, mais rápido)." constant="1" name="TEMPO_QUEDA" sid="933186870198836" static="0" type="number">2.6</variable>
+        <variable comment="Posição Y da linha de acerto (onde ficam os receptores)." constant="1" name="LINHA_Y" sid="806035910173085" static="0" type="number">600</variable>
+        <variable comment="X da primeira pista (←)." constant="1" name="PISTA_X0" sid="876489236637389" static="0" type="number">475</variable>
+        <variable comment="Distância horizontal entre as pistas." constant="1" name="PISTA_DX" sid="646671899608286" static="0" type="number">110</variable>
+        <variable comment="Tolerância (segundos) para acerto PERFEITO." constant="1" name="JANELA_PERFEITO" sid="282751649082791" static="0" type="number">0.07</variable>
+        <variable comment="Tolerância (segundos) para acerto BOM. Passou disso = nota perdida." constant="1" name="JANELA_BOM" sid="900238890509727" static="0" type="number">0.15</variable>
+        <variable constant="1" name="PONTOS_PERFEITO" sid="202255361211314" static="0" type="number">100</variable>
+        <variable constant="1" name="PONTOS_BOM" sid="797305639393758" static="0" type="number">50</variable>
+        <variable comment="Comoção de Hades no começo (0 a 100)." constant="1" name="COMOCAO_INICIAL" sid="597030397425698" static="0" type="number">50</variable>
+        <variable constant="1" name="COMOCAO_PERFEITO" sid="167319632126371" static="0" type="number">4</variable>
+        <variable constant="1" name="COMOCAO_BOM" sid="384112803299191" static="0" type="number">2</variable>
+        <variable comment="Perda de comoção por nota perdida ou tecla errada." constant="1" name="COMOCAO_ERRO" sid="816938395877130" static="0" type="number">8</variable>
+        <variable comment="Comoção mínima ao fim da música para convencer Hades (marca dourada na barra)." constant="1" name="COMOCAO_META" sid="996647071127721" static="0" type="number">50</variable>
+        <variable comment="Segundos de espera antes da música começar." constant="1" name="CONTAGEM" sid="320048179022607" static="0" type="number">2</variable>
+        <comment>PARTITURA: um item por passo (1 batida), separados por vírgula. 0 = pausa; 37=← 40=↓ 38=↑ 39=→ (códigos das teclas). Gerada junto com a trilha provisória.</comment>
+        <variable constant="1" name="PARTITURA" sid="248207130953976" static="0" type="text">37,40,38,0,37,0,40,38,39,38,0,40,40,38,39,0,37,40,38,0,37,0,40,38,38,40,37,0,39,38,0,40,40,38,39,0,37,0,40,38,38,40,37,0,37,40,38,39</variable>
+        <comment>DIÁLOGOS: falas separadas por | . Quem começa com &quot;Hades:&quot; faz o sprite de Hades falar.</comment>
+        <variable constant="1" name="FALAS_INTRO" sid="811544235457997" static="0" type="text">Orfeu: Senhor do submundo... vim buscar Eurídice. Deixe-me levá-la de volta.|Hades: Ninguém atravessa o meu reino para exigir algo de mim. Os mortos não voltam.|Orfeu: Eu não vim exigir. Vim cantar. Ouça a minha música e decida.|Hades: Muito bem, músico. Toque. Se cada nota tocar o meu coração, eu considerarei o seu pedido.|Dica: Aperte as SETAS do teclado quando cada nota chegar na linha. Acompanhe o ritmo!</variable>
+        <variable constant="1" name="FALAS_VITORIA" sid="561540700669536" static="0" type="text">Hades: ...Nunca ouvi um lamento assim, nem entre os vivos. Está decidido: ela irá com você.|Hades: Mas há uma regra. O caminho é longo. E, quanto mais perto da luz, mais difícil será acreditar naquilo que você não pode ver.|Eurídice: Eu vou te seguir, Orfeu. Confie em mim.</variable>
+        <variable constant="1" name="FALAS_DERROTA" sid="699493754751816" static="0" type="text">Hades: A sua música não me comove. Tente outra vez, músico.</variable>
+        <comment>ESTADO DA FASE: inicio &gt; dialogo &gt; preparar &gt; jogando &gt; dialogo (vitória ou derrota).</comment>
+        <variable constant="0" name="estado" sid="785171012244915" static="0" type="text">inicio</variable>
+        <variable constant="0" name="tipoDialogo" sid="795448624814120" static="0" type="text"></variable>
+        <variable constant="0" name="resultado" sid="788071589900542" static="0" type="text"></variable>
+        <variable constant="0" name="falas" sid="207765102146205" static="0" type="text"></variable>
+        <variable constant="0" name="idxFala" sid="879755540945662" static="0" type="number">0</variable>
+        <variable comment="Relógio da música em segundos (negativo durante a contagem)." constant="0" name="songTime" sid="956835812346074" static="0" type="number">0</variable>
+        <variable comment="Duração de 1 passo (1 batida) em segundos = 60 / BPM." constant="0" name="passoTempo" sid="439130185997218" static="0" type="number">0</variable>
+        <variable comment="Próximo passo da partitura a ser criado." constant="0" name="passo" sid="723336757482748" static="0" type="number">0</variable>
+        <variable constant="0" name="comocao" sid="954666228368026" static="0" type="number">50</variable>
+        <variable constant="0" name="pontos" sid="685986220391855" static="0" type="number">0</variable>
+        <variable constant="0" name="combo" sid="765230756700833" static="0" type="number">0</variable>
+        <variable comment="1 se o aperto de tecla atual acertou alguma nota." constant="0" name="acertou" sid="268285660894856" static="0" type="number">0</variable>
+        <variable constant="0" name="musicaIniciada" sid="168074239231614" static="0" type="number">0</variable>
+        <variable constant="0" name="msgTimer" sid="690232728481409" static="0" type="number">0</variable>
+        <variable comment="Quantas vezes o jogador já perdeu (na 2ª tentativa pula o diálogo inicial)." constant="0" name="tentativa" sid="365295563187130" static="0" type="number">0</variable>
+        <event-group description="" sid="642785521335756" title="1. Início da fase">
+            <sub-events>
+                <comment>Ao entrar na fase: zera o placar e escolhe o começo. Na 1ª vez toca o diálogo; depois de uma derrota, vai direto à música.</comment>
+                <event-block sid="724047237941128">
+                    <conditions>
+                        <condition id="-2" name="On start of layout" sid="924067321032258" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="896823221690218" type="System">
+                            <param id="0" name="Variable">passoTempo</param>
+                            <param id="1" name="Value">60 / BPM</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="397308287151255" type="System">
+                            <param id="0" name="Variable">comocao</param>
+                            <param id="1" name="Value">COMOCAO_INICIAL</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="572877010218606" type="System">
+                            <param id="0" name="Variable">pontos</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="247361414862870" type="System">
+                            <param id="0" name="Variable">combo</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="651740661213036" type="System">
+                            <param id="0" name="Variable">passo</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="937518925172112" type="System">
+                            <param id="0" name="Variable">songTime</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="573416610196615" type="System">
+                            <param id="0" name="Variable">musicaIniciada</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="192547010461538" type="System">
+                            <param id="0" name="Variable">acertou</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="167478605543411" type="System">
+                            <param id="0" name="Variable">msgTimer</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="977814127827983" type="System">
+                            <param id="0" name="Variable">resultado</param>
+                            <param id="1" name="Value">&quot;&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="704547760573806" type="System">
+                            <param id="0" name="Variable">idxFala</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="180081072301056" type="ORFEU">
+                            <param id="0" name="Animation">&quot;parado&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="577556454498225" type="HADES">
+                            <param id="0" name="Animation">&quot;ouvindo&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="816757308802576" type="EURIDICE">
+                            <param id="0" name="Animation">&quot;parado&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="0" name="Set text" sid="416742445528436" type="txtJulgamento">
+                            <param id="0" name="Text">&quot;&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="263352544904085" type="txtAviso">
+                            <param id="0" name="Text">&quot;&quot;</param>
+                        </action>
+                        <action id="-9" name="Destroy" sid="583678979822701" type="seta" />
+                    </actions>
+                    <sub-events>
+                        <event-block sid="832504918584347">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="331469741978439" type="System">
+                                    <param id="0" name="Variable">tentativa</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="272405568007764" type="System">
+                                    <param id="0" name="Variable">estado</param>
+                                    <param id="1" name="Value">&quot;dialogo&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="280995610334572" type="System">
+                                    <param id="0" name="Variable">tipoDialogo</param>
+                                    <param id="1" name="Value">&quot;intro&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="746740256381942" type="System">
+                                    <param id="0" name="Variable">falas</param>
+                                    <param id="1" name="Value">FALAS_INTRO</param>
+                                </action>
+                                <action id="-4" name="Set layer visible" sid="101468961527103" type="System">
+                                    <param id="0" name="Layer">&quot;DIALOGO&quot;</param>
+                                    <param id="1" name="Visibility">1</param>
+                                </action>
+                                <action id="-4" name="Set layer visible" sid="285445354739557" type="System">
+                                    <param id="0" name="Layer">&quot;HUD&quot;</param>
+                                    <param id="1" name="Visibility">0</param>
+                                </action>
+                                <action id="-4" name="Set layer visible" sid="717239274857372" type="System">
+                                    <param id="0" name="Layer">&quot;NOTAS&quot;</param>
+                                    <param id="1" name="Visibility">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="857017332431449">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="433908696247294" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="506832943455261" type="System">
+                                    <param id="0" name="Variable">estado</param>
+                                    <param id="1" name="Value">&quot;preparar&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <comment>Prepara a música: mostra a interface, Orfeu começa a tocar e Hades passa a ouvir.</comment>
+                <event-block sid="812819462028352">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="277307335782506" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;preparar&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="177724573756785" type="System">
+                            <param id="0" name="Variable">songTime</param>
+                            <param id="1" name="Value">-CONTAGEM</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="374994528101457" type="System">
+                            <param id="0" name="Variable">passo</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="404559269958717" type="System">
+                            <param id="0" name="Variable">musicaIniciada</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="951193959387013" type="System">
+                            <param id="0" name="Layer">&quot;DIALOGO&quot;</param>
+                            <param id="1" name="Visibility">0</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="348902230468426" type="System">
+                            <param id="0" name="Layer">&quot;HUD&quot;</param>
+                            <param id="1" name="Visibility">1</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="612380397909972" type="System">
+                            <param id="0" name="Layer">&quot;NOTAS&quot;</param>
+                            <param id="1" name="Visibility">1</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="268350143825785" type="ORFEU">
+                            <param id="0" name="Animation">&quot;tocando&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="638016268019083" type="HADES">
+                            <param id="0" name="Animation">&quot;ouvindo&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="0" name="Set text" sid="226786562516664" type="txtAviso">
+                            <param id="0" name="Text">&quot;Prepare-se!&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="716312701816890" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Value">&quot;jogando&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="274786654761458" title="2. Diálogos (ENTER avança)">
+            <sub-events>
+                <comment>Mostra a fala atual.</comment>
+                <event-block sid="499257210725161">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="442067166769015" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;dialogo&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="861584592395472" type="txtFala">
+                            <param id="0" name="Text">tokenat(falas, idxFala, &quot;|&quot;)</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Hades fala quando a fala começa com &quot;Hades:&quot;; nas outras falas ele apenas ouve.</comment>
+                <event-block sid="108742078564887">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="510863299346835" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;dialogo&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="132450577821804" type="System">
+                            <param id="0" name="First value">left(tokenat(falas, idxFala, &quot;|&quot;), 5)</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">&quot;Hades&quot;</param>
+                        </condition>
+                        <condition id="2" inverted="1" name="Is playing" sid="212107388212757" type="HADES">
+                            <param id="0" name="Animation">&quot;falando&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="886343408521756" type="HADES">
+                            <param id="0" name="Animation">&quot;falando&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="147010198099549">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="307972084246756" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;dialogo&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="694535477943487" type="System">
+                            <param id="0" name="First value">left(tokenat(falas, idxFala, &quot;|&quot;), 5)</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Second value">&quot;Hades&quot;</param>
+                        </condition>
+                        <condition id="2" name="Is playing" sid="146831078726376" type="HADES">
+                            <param id="0" name="Animation">&quot;falando&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="732462794305344" type="HADES">
+                            <param id="0" name="Animation">&quot;ouvindo&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>ENTER: passa para a próxima fala; na última fala, executa o que vem depois conforme o tipo de diálogo.</comment>
+                <event-block sid="745174039068766">
+                    <conditions>
+                        <condition id="0" name="On key pressed" sid="357654030076467" type="Keyboard">
+                            <param id="0" name="Key">13</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="160172407027365" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;dialogo&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="713254632320569">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="270475730925094" type="System">
+                                    <param id="0" name="First value">idxFala</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">tokencount(falas, &quot;|&quot;) - 1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Add to" sid="376260378721372" type="System">
+                                    <param id="0" name="Variable">idxFala</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="161985321375455">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="608973421886381" type="System" />
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="642528210147231">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="720539118809416" type="System">
+                                            <param id="0" name="Variable">tipoDialogo</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;intro&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Set value" sid="790502896040697" type="System">
+                                            <param id="0" name="Variable">estado</param>
+                                            <param id="1" name="Value">&quot;preparar&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="931281155506899">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="271894590736087" type="System">
+                                            <param id="0" name="Variable">tipoDialogo</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;vitoria&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-25" name="Go to layout (by name)" sid="280931637477345" type="System">
+                                            <param id="0" name="Layout">&quot;Layout 3&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="242651871650064">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="844819261943605" type="System">
+                                            <param id="0" name="Variable">tipoDialogo</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">&quot;derrota&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-10" name="Add to" sid="244083111988263" type="System">
+                                            <param id="0" name="Variable">tentativa</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="-26" name="Restart layout" sid="819885211442122" type="System" />
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="471995005009229" title="3. Relógio e música">
+            <sub-events>
+                <comment>O relógio da música (songTime) é a base de TUDO: as setas calculam a posição a partir dele, então não dependem do FPS.</comment>
+                <event-block sid="746154683592927">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="611226770358474" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="500498224830053" type="System">
+                            <param id="0" name="Variable">songTime</param>
+                            <param id="1" name="Value">dt</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Quando o relógio chega a 0, a música começa.</comment>
+                <event-block sid="789099136272889">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="568980081218405" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="357895667097973" type="System">
+                            <param id="0" name="First value">songTime</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="999015811881897" type="System">
+                            <param id="0" name="Variable">musicaIniciada</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="7" name="Play (by name)" sid="963073742236538" type="Audio">
+                            <param id="0" name="Folder">0</param>
+                            <param id="1" name="Audio file name">&quot;trilha_orfeu&quot;</param>
+                            <param id="3" name="Loop">0</param>
+                            <param id="4" name="Volume">0</param>
+                            <param id="2" name="Tag (optional)">&quot;musica&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="950377682323001" type="System">
+                            <param id="0" name="Variable">musicaIniciada</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Set text" sid="208861954366792" type="txtAviso">
+                            <param id="0" name="Text">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="665649155830988" title="4. Notas (setas)">
+            <sub-events>
+                <comment>Cria a seta do passo atual (TEMPO_QUEDA segundos antes da hora de acertar). Pista e quadro vêm da tecla: ←=0 ↓=1 ↑=2 →=3.</comment>
+                <event-block sid="997905870130351">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="930012538223051" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="376287884918462" type="System">
+                            <param id="0" name="First value">passo</param>
+                            <param id="1" name="Comparison">2</param>
+                            <param id="2" name="Second value">tokencount(PARTITURA, &quot;,&quot;)</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="545803869448925" type="System">
+                            <param id="0" name="First value">songTime</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">(PASSOS_INTRO + passo) * passoTempo + AJUSTE_AUDIO - TEMPO_QUEDA</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="413234843412221" type="System">
+                            <param id="0" name="First value">tokenat(PARTITURA, passo, &quot;,&quot;)</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Second value">&quot;0&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="414310089056719" type="System">
+                            <param id="0" name="Object to create">seta</param>
+                            <param id="1" name="Layer">&quot;NOTAS&quot;</param>
+                            <param id="2" name="X">PISTA_X0 + PISTA_DX * ((int(tokenat(PARTITURA, passo, &quot;,&quot;))=40) + 2*(int(tokenat(PARTITURA, passo, &quot;,&quot;))=38) + 3*(int(tokenat(PARTITURA, passo, &quot;,&quot;))=39))</param>
+                            <param id="3" name="Y">-60</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="135786630445305" type="seta">
+                            <param id="0" name="Instance variable">tecla</param>
+                            <param id="1" name="Value">int(tokenat(PARTITURA, passo, &quot;,&quot;))</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="558395846248943" type="seta">
+                            <param id="0" name="Instance variable">hitTime</param>
+                            <param id="1" name="Value">(PASSOS_INTRO + passo) * passoTempo + AJUSTE_AUDIO</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="856723090682423" type="seta">
+                            <param id="0" name="Instance variable">julgada</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="5" name="Set frame" sid="184565183218811" type="seta">
+                            <param id="0" name="Frame number">((int(tokenat(PARTITURA, passo, &quot;,&quot;))=40) + 2*(int(tokenat(PARTITURA, passo, &quot;,&quot;))=38) + 3*(int(tokenat(PARTITURA, passo, &quot;,&quot;))=39))</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="112111134337409">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="789683685140907" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="319893115097053" type="System">
+                            <param id="0" name="First value">passo</param>
+                            <param id="1" name="Comparison">2</param>
+                            <param id="2" name="Second value">tokencount(PARTITURA, &quot;,&quot;)</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="234730801024090" type="System">
+                            <param id="0" name="First value">songTime</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">(PASSOS_INTRO + passo) * passoTempo + AJUSTE_AUDIO - TEMPO_QUEDA</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="836182617572747" type="System">
+                            <param id="0" name="Variable">passo</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Todo quadro: calcula o atraso (songTime - hitTime) e posiciona a seta. Chega em LINHA_Y exatamente no hitTime.</comment>
+                <event-block sid="952321134720632">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="647300195594699" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="876908820349468" type="seta">
+                            <param id="0" name="Instance variable">atraso</param>
+                            <param id="1" name="Value">songTime - Self.hitTime</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="292695038823187" type="seta">
+                            <param id="0" name="Instance variable">dif</param>
+                            <param id="1" name="Value">abs(songTime - Self.hitTime)</param>
+                        </action>
+                        <action id="-3" name="Set position" sid="932132027329210" type="seta">
+                            <param id="0" name="X">Self.X</param>
+                            <param id="1" name="Y">LINHA_Y - (Self.hitTime - songTime) * (LINHA_Y + 60) / TEMPO_QUEDA</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="948321071205852" title="5. Julgamento (acertos e erros)">
+            <sub-events>
+                <comment>Antes de julgar, assume que a tecla ainda não acertou nada.</comment>
+                <event-block sid="755996218842528">
+                    <conditions>
+                        <condition id="1" name="On any key pressed" sid="626886704498816" type="Keyboard" />
+                        <condition id="-14" name="Compare variable" sid="540556525844696" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="295856501151312" type="System">
+                            <param id="0" name="First value">Keyboard.LastKeyCode</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">37</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="766366936634755" type="System">
+                            <param id="0" name="First value">Keyboard.LastKeyCode</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Second value">40</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="812838098102937" type="System">
+                            <param id="0" name="Variable">acertou</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Acerto: tecla igual à da seta, seta ainda não julgada e dentro da janela de tempo. PERFEITO ou BOM conforme a precisão.</comment>
+                <event-block sid="805019095423409">
+                    <conditions>
+                        <condition id="1" name="On any key pressed" sid="894071897724002" type="Keyboard" />
+                        <condition id="-14" name="Compare variable" sid="250596536077291" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="744688908229091" type="System">
+                            <param id="0" name="First value">Keyboard.LastKeyCode</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">37</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="504394276456808" type="System">
+                            <param id="0" name="First value">Keyboard.LastKeyCode</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Second value">40</param>
+                        </condition>
+                        <condition id="-7" name="Compare instance variable" sid="698062698380679" type="seta">
+                            <param id="0" name="Instance variable">tecla</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Keyboard.LastKeyCode</param>
+                        </condition>
+                        <condition id="-7" name="Compare instance variable" sid="184600987828588" type="seta">
+                            <param id="0" name="Instance variable">julgada</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                        <condition id="-7" name="Compare instance variable" sid="160039463564775" type="seta">
+                            <param id="0" name="Instance variable">dif</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">JANELA_BOM</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="569821954921728" type="System">
+                            <param id="0" name="Variable">acertou</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="301123081631221">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="758752681886826" type="seta">
+                                    <param id="0" name="Instance variable">dif</param>
+                                    <param id="1" name="Comparison">3</param>
+                                    <param id="2" name="Value">JANELA_PERFEITO</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Add to" sid="861318232850392" type="System">
+                                    <param id="0" name="Variable">pontos</param>
+                                    <param id="1" name="Value">PONTOS_PERFEITO</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="767320215445673" type="System">
+                                    <param id="0" name="Variable">combo</param>
+                                    <param id="1" name="Value">combo + 1</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="503093861914161" type="System">
+                                    <param id="0" name="Variable">comocao</param>
+                                    <param id="1" name="Value">min(100, comocao + COMOCAO_PERFEITO)</param>
+                                </action>
+                                <action id="0" name="Set text" sid="517359759084398" type="txtJulgamento">
+                                    <param id="0" name="Text">&quot;PERFEITO!&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="246737835752094" type="System">
+                                    <param id="0" name="Variable">msgTimer</param>
+                                    <param id="1" name="Value">0.6</param>
+                                </action>
+                                <action id="-9" name="Destroy" sid="179052376384429" type="seta" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="793142124450584">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="452695552215137" type="seta">
+                                    <param id="0" name="Instance variable">dif</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Value">JANELA_PERFEITO</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Add to" sid="133156887787544" type="System">
+                                    <param id="0" name="Variable">pontos</param>
+                                    <param id="1" name="Value">PONTOS_BOM</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="273341419023640" type="System">
+                                    <param id="0" name="Variable">combo</param>
+                                    <param id="1" name="Value">combo + 1</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="273210159461964" type="System">
+                                    <param id="0" name="Variable">comocao</param>
+                                    <param id="1" name="Value">min(100, comocao + COMOCAO_BOM)</param>
+                                </action>
+                                <action id="0" name="Set text" sid="848692591137162" type="txtJulgamento">
+                                    <param id="0" name="Text">&quot;BOM&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="703528520714241" type="System">
+                                    <param id="0" name="Variable">msgTimer</param>
+                                    <param id="1" name="Value">0.6</param>
+                                </action>
+                                <action id="-9" name="Destroy" sid="862773315014544" type="seta" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <comment>Tecla de seta apertada sem nenhuma nota na janela: conta como erro (evita apertar tudo sem ritmo).</comment>
+                <event-block sid="385342505509941">
+                    <conditions>
+                        <condition id="1" name="On any key pressed" sid="339855094898678" type="Keyboard" />
+                        <condition id="-14" name="Compare variable" sid="320424354710427" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="836640653396818" type="System">
+                            <param id="0" name="First value">Keyboard.LastKeyCode</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">37</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="552481224359483" type="System">
+                            <param id="0" name="First value">Keyboard.LastKeyCode</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Second value">40</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="904136564689715" type="System">
+                            <param id="0" name="Variable">acertou</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="170868893009620" type="System">
+                            <param id="0" name="Variable">comocao</param>
+                            <param id="1" name="Value">max(0, comocao - COMOCAO_ERRO)</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="855829071524924" type="System">
+                            <param id="0" name="Variable">combo</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="0" name="Set text" sid="581886012040012" type="txtJulgamento">
+                            <param id="0" name="Text">&quot;ERROU!&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="244099852953201" type="System">
+                            <param id="0" name="Variable">msgTimer</param>
+                            <param id="1" name="Value">0.6</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Nota que passou da janela sem ser tocada: perdida.</comment>
+                <event-block sid="720006048830918">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="227621717349556" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-7" name="Compare instance variable" sid="420957473704039" type="seta">
+                            <param id="0" name="Instance variable">julgada</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                        <condition id="-7" name="Compare instance variable" sid="609682934688439" type="seta">
+                            <param id="0" name="Instance variable">atraso</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Value">JANELA_BOM</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="982920864397083" type="System">
+                            <param id="0" name="Variable">comocao</param>
+                            <param id="1" name="Value">max(0, comocao - COMOCAO_ERRO)</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="116383118513795" type="System">
+                            <param id="0" name="Variable">combo</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="0" name="Set text" sid="814883179294149" type="txtJulgamento">
+                            <param id="0" name="Text">&quot;ERROU!&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="577024756851680" type="System">
+                            <param id="0" name="Variable">msgTimer</param>
+                            <param id="1" name="Value">0.6</param>
+                        </action>
+                        <action id="-9" name="Destroy" sid="972610153854977" type="seta" />
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="417699491563837" title="6. Interface">
+            <sub-events>
+                <event-block sid="531716369676865">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="183102255346674" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="952482176339427" type="txtPontos">
+                            <param id="0" name="Text">&quot;Pontos: &quot; &amp; pontos</param>
+                        </action>
+                        <action id="0" name="Set text" sid="808375486838683" type="txtCombo">
+                            <param id="0" name="Text">&quot;Combo: &quot; &amp; combo</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="822322344837624" type="barraComocao">
+                            <param id="0" name="Width">comocao * 4</param>
+                            <param id="1" name="Height">20</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>O texto do julgamento some depois de 0,6 s.</comment>
+                <event-block sid="125021481541533">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="202743575064992" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="870895542152801" type="System">
+                            <param id="0" name="Variable">msgTimer</param>
+                            <param id="1" name="Value">max(0, msgTimer - dt)</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="899392094462857">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="286315349942285" type="System">
+                            <param id="0" name="Variable">msgTimer</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="871767327034393" type="txtJulgamento">
+                            <param id="0" name="Text">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Receptor acende ao apertar a tecla dele e vai apagando.</comment>
+                <event-block sid="547645750612050">
+                    <conditions>
+                        <condition id="1" name="On any key pressed" sid="711266876973276" type="Keyboard" />
+                        <condition id="-8" name="Compare two values" sid="435376834116743" type="System">
+                            <param id="0" name="First value">Keyboard.LastKeyCode</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">37</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="805878661748559" type="System">
+                            <param id="0" name="First value">Keyboard.LastKeyCode</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Second value">40</param>
+                        </condition>
+                        <condition id="-7" name="Compare instance variable" sid="673982806653344" type="receptor">
+                            <param id="0" name="Instance variable">tecla</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Keyboard.LastKeyCode</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-16" name="Set opacity" sid="440812439253606" type="receptor">
+                            <param id="0" name="Opacity">100</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="994508135518686">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="113248361165401" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-16" name="Set opacity" sid="481464739112293" type="receptor">
+                            <param id="0" name="Opacity">max(40, Self.Opacity - 400 * dt)</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="663292347096242" title="7. Fim da fase (vitória ou derrota)">
+            <sub-events>
+                <comment>Terminou a partitura, não sobrou seta e a comoção alcançou a meta: Hades se comove.</comment>
+                <event-block sid="148168802552769">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="347953733852368" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="710261198055294" type="System">
+                            <param id="0" name="Variable">resultado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="267280290059869" type="System">
+                            <param id="0" name="First value">passo</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">tokencount(PARTITURA, &quot;,&quot;)</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="789186105607755" type="System">
+                            <param id="0" name="First value">seta.Count</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="960797296042857" type="System">
+                            <param id="0" name="Variable">comocao</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Value">COMOCAO_META</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="881925549389833" type="System">
+                            <param id="0" name="Variable">resultado</param>
+                            <param id="1" name="Value">&quot;vitoria&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Derrota: a comoção zerou no meio da música...</comment>
+                <event-block sid="271298275619383">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="474827422789175" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="945924072559649" type="System">
+                            <param id="0" name="Variable">resultado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="594293821487553" type="System">
+                            <param id="0" name="Variable">comocao</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="525446651938408" type="System">
+                            <param id="0" name="Variable">resultado</param>
+                            <param id="1" name="Value">&quot;derrota&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>...ou a música acabou sem atingir a meta.</comment>
+                <event-block sid="990220652846669">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="224740225399877" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="767864606626067" type="System">
+                            <param id="0" name="Variable">resultado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;&quot;</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="455567887522968" type="System">
+                            <param id="0" name="First value">passo</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">tokencount(PARTITURA, &quot;,&quot;)</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="685709123012147" type="System">
+                            <param id="0" name="First value">seta.Count</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="583031032564710" type="System">
+                            <param id="0" name="Variable">comocao</param>
+                            <param id="1" name="Comparison">2</param>
+                            <param id="2" name="Value">COMOCAO_META</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="656865927330254" type="System">
+                            <param id="0" name="Variable">resultado</param>
+                            <param id="1" name="Value">&quot;derrota&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <comment>Encerra a música e abre o diálogo de Hades correspondente ao resultado.</comment>
+                <event-block sid="513248081972080">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="256879682223075" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;jogando&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="256126832687168" type="System">
+                            <param id="0" name="Variable">resultado</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="343185023223095" type="System">
+                            <param id="0" name="Variable">estado</param>
+                            <param id="1" name="Value">&quot;dialogo&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="669098363607534" type="System">
+                            <param id="0" name="Variable">idxFala</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="238260013951385" type="System">
+                            <param id="0" name="Layer">&quot;HUD&quot;</param>
+                            <param id="1" name="Visibility">0</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="606197933809311" type="System">
+                            <param id="0" name="Layer">&quot;NOTAS&quot;</param>
+                            <param id="1" name="Visibility">0</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="421462311143311" type="System">
+                            <param id="0" name="Layer">&quot;DIALOGO&quot;</param>
+                            <param id="1" name="Visibility">1</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="668982284548189" type="ORFEU">
+                            <param id="0" name="Animation">&quot;parado&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="-9" name="Destroy" sid="499270661071489" type="seta" />
+                        <action id="0" name="Set text" sid="500477897504809" type="txtAviso">
+                            <param id="0" name="Text">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="920355219299441">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="578676167238447" type="System">
+                                    <param id="0" name="Variable">resultado</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;vitoria&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="273060095974850" type="System">
+                                    <param id="0" name="Variable">tipoDialogo</param>
+                                    <param id="1" name="Value">&quot;vitoria&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="399787415603732" type="System">
+                                    <param id="0" name="Variable">falas</param>
+                                    <param id="1" name="Value">FALAS_VITORIA</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="715489023249721">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="529009740928630" type="System">
+                                    <param id="0" name="Variable">resultado</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;derrota&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="700737847954728" type="System">
+                                    <param id="0" name="Variable">tipoDialogo</param>
+                                    <param id="1" name="Value">&quot;derrota&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="692220954050591" type="System">
+                                    <param id="0" name="Variable">falas</param>
+                                    <param id="1" name="Value">FALAS_DERROTA</param>
+                                </action>
+                                <action id="6" name="Stop" sid="513142622660964" type="Audio">
+                                    <param id="0" name="Tag">&quot;musica&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>

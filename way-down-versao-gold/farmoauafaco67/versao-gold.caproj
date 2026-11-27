@@ -1,0 +1,732 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2project>
+    <name>New project</name>
+    <description></description>
+    <version>1.0.0.0</version>
+    <author></author>
+    <author-email></author-email>
+    <author-website>http://</author-website>
+    <app-id>com.mycompany.myapp</app-id>
+    <unique-id>1jzc975hdv187</unique-id>
+    <saved-with-version>28000</saved-with-version>
+    <used-plugins>
+        <plugin author="Scirra" id="Audio" version="1">Audio</plugin>
+        <plugin author="Scirra" id="Keyboard" version="1">Keyboard</plugin>
+        <plugin author="Scirra" id="Sprite" version="1">Sprite</plugin>
+        <plugin author="Scirra" id="Text" version="1">Text</plugin>
+        <plugin author="Scirra" id="TiledBg" version="1">Tiled Background</plugin>
+        <plugin author="Scirra" id="Tilemap" version="1">Tilemap</plugin>
+    </used-plugins>
+    <used-behaviors>
+        <behavior author="Scirra" id="Anchor" version="1">Anchor</behavior>
+        <behavior author="Scirra" id="Fade" version="1">Fade</behavior>
+        <behavior author="Scirra" id="Flash" version="1">Flash</behavior>
+        <behavior author="Scirra" id="Pin" version="1">Pin</behavior>
+        <behavior author="Scirra" id="Platform" version="1">Platform</behavior>
+        <behavior author="Scirra" id="scrollto" version="1">Scroll To</behavior>
+        <behavior author="Scirra" id="solid" version="1">Solid</behavior>
+    </used-behaviors>
+    <used-effects />
+    <configurations>
+        <configuration exporter-descname="HTML5" exporter-id="html5" name="HTML5" />
+    </configurations>
+    <window-size>
+        <width>1280</width>
+        <height>768</height>
+    </window-size>
+    <pixel-rounding>0</pixel-rounding>
+    <preview-effects>1</preview-effects>
+    <first-layout>Menu</first-layout>
+    <use-loader-layout>0</use-loader-layout>
+    <configuration-settings>
+        <prop name="Clear background">Yes</prop>
+        <prop name="Downscaling">Medium quality</prop>
+        <prop name="Enable WebGL">On</prop>
+        <prop name="Fullscreen in browser">Letterbox scale</prop>
+        <prop name="Fullscreen scaling">High quality</prop>
+        <prop name="Loader style">Construct 2 splash</prop>
+        <prop name="Orientations">Any</prop>
+        <prop name="Pause on unfocus">No</prop>
+        <prop name="Physics engine">Box2D asm.js</prop>
+        <prop name="Preload sounds">Yes</prop>
+        <prop name="Preview browser">(default)</prop>
+        <prop name="Sampling">Linear</prop>
+        <prop name="Use high-DPI display">Yes</prop>
+    </configuration-settings>
+    <object-folder>
+        <object-type name="colisaoOrfeuJogavel" sid="209754869895678">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="levouDano" sid="726851970119621" type="boolean" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Platform" sid="159671420921780">
+                    <behavior id="Platform" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="PARADO" pingpong="0" repeatcount="1" repeatto="0" sid="186047853323807" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="colisaoPlataformasJogo" sid="933212674609716">
+            <plugin id="Tilemap" />
+            <behaviors>
+                <behavior-type name="Solid" sid="460776402857815">
+                    <behavior id="solid" />
+                </behavior-type>
+            </behaviors>
+            <texture />
+            <tiles />
+        </object-type>
+        <object-type name="enfeiteCenario" sid="835833030716148">
+            <plugin id="Tilemap" />
+            <texture original-source="C:\Users\Usuario\Downloads\kenney_abstract-platformer\Tilesheet\tilesheet_complete.png" />
+            <tiles />
+        </object-type>
+        <object-type name="ORFEU" sid="153131961393064">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Pin" sid="672667417049345">
+                    <behavior id="Pin" />
+                </behavior-type>
+                <behavior-type name="Flash" sid="303145099403981">
+                    <behavior id="Flash" />
+                </behavior-type>
+                <behavior-type name="ScrollTo" sid="908199226377662">
+                    <behavior id="scrollto" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="parado" pingpong="0" repeatcount="1" repeatto="0" sid="390185092687016" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (3).png" />
+                </animation>
+                <animation framecount="3" loop="1" name="andando" pingpong="0" repeatcount="1" repeatto="0" sid="866517613351503" speed="3">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview.png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.5" y="0" />
+                            <point x="0.96341" y="0" />
+                            <point x="1" y="0.513996" />
+                            <point x="1" y="0.905537" />
+                            <point x="1" y="1" />
+                            <point x="0.015625" y="0.976537" />
+                            <point x="0" y="0.490559" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (1).png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.5" y="0" />
+                            <point x="0.96341" y="0" />
+                            <point x="1" y="0.513996" />
+                            <point x="1" y="0.905537" />
+                            <point x="1" y="1" />
+                            <point x="0.015625" y="0.976537" />
+                            <point x="0" y="0.490559" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (2).png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.5" y="0" />
+                            <point x="0.96341" y="0" />
+                            <point x="1" y="0.513996" />
+                            <point x="1" y="0.905537" />
+                            <point x="1" y="1" />
+                            <point x="0.015625" y="0.976537" />
+                            <point x="0" y="0.490559" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+                <animation framecount="2" loop="0" name="pulando" pingpong="0" repeatcount="1" repeatto="0" sid="884193996607616" speed="1">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (4).png">
+                        <collision-poly>
+                            <point x="0.144654" y="0.0746753" />
+                            <point x="0.496855" y="0.0454545" />
+                            <point x="0.716981" y="0.146104" />
+                            <point x="0.691824" y="0.5" />
+                            <point x="0.987421" y="0.993506" />
+                            <point x="0.496855" y="0.805195" />
+                            <point x="0.0377358" y="0.980519" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (5).png" />
+                </animation>
+                <animation framecount="2" loop="1" name="tocando" pingpong="0" repeatcount="1" repeatto="0" sid="504157932383849" speed="1">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (7).png">
+                        <collision-poly>
+                            <point x="0.227586" y="0.108911" />
+                            <point x="0.496552" y="0.029703" />
+                            <point x="0.758621" y="0.115512" />
+                            <point x="0.848276" y="0.49835" />
+                            <point x="0.737931" y="0.874587" />
+                            <point x="0.496552" y="1" />
+                            <point x="0.296552" y="0.858086" />
+                            <point x="0.172414" y="0.49835" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (6).png" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Keyboard" sid="402754265926472">
+            <plugin id="Keyboard" />
+        </object-type>
+        <object-type name="fundoImagem" sid="414562033080447">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="564076418536595" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Usuario\Downloads\WhatsApp Image 2026-09-05 at 16.40.08.jpeg" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="portaHades" sid="430137753107956">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="947277127453463" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\kenney_abstract-platformer\PNG\Other\doorOpen_top.png">
+                        <collision-poly>
+                            <point x="0.0288086" y="0.0288086" />
+                            <point x="0.5" y="0.0146484" />
+                            <point x="0.86084" y="0.13916" />
+                            <point x="0.867188" y="0.867188" />
+                            <point x="0.5" y="0.97998" />
+                            <point x="0.00341797" y="0.996582" />
+                            <point x="0.180176" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="espinhos" sid="853772880853072">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="2" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="593196746334572" speed="3">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\kenney_abstract-platformer\PNG\Other\spikesLow.png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.515625" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="0.538462" />
+                            <point x="1" y="1" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\kenney_abstract-platformer\PNG\Other\spikesHigh.png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.515625" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="0.538462" />
+                            <point x="1" y="1" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="HADES" sid="391209735607857">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="2" loop="1" name="falando" pingpong="0" repeatcount="1" repeatto="0" sid="565156232531594" speed="1">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview.png">
+                        <collision-poly>
+                            <point x="0.248756" y="0.105485" />
+                            <point x="0.497512" y="0.0232068" />
+                            <point x="0.736318" y="0.111814" />
+                            <point x="0.935323" y="0.5" />
+                            <point x="0.995025" y="0.99789" />
+                            <point x="0.497512" y="1" />
+                            <point x="0.273632" y="0.883966" />
+                            <point x="0.0945274" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (1).png">
+                        <collision-poly>
+                            <point x="0.248756" y="0.105485" />
+                            <point x="0.497512" y="0.0232068" />
+                            <point x="0.736318" y="0.111814" />
+                            <point x="0.935323" y="0.5" />
+                            <point x="0.995025" y="0.99789" />
+                            <point x="0.497512" y="1" />
+                            <point x="0.273632" y="0.883966" />
+                            <point x="0.0945274" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+                <animation framecount="2" loop="0" name="ouvindo" pingpong="0" repeatcount="1" repeatto="0" sid="943561117489623" speed="-2">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (2).png">
+                        <collision-poly>
+                            <point x="0.243655" y="0.100418" />
+                            <point x="0.497462" y="0.0167364" />
+                            <point x="0.761421" y="0.0983264" />
+                            <point x="0.908629" y="0.5" />
+                            <point x="0.989848" y="0.995816" />
+                            <point x="0.497462" y="1" />
+                            <point x="0.269036" y="0.889121" />
+                            <point x="0.116751" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (3).png">
+                        <collision-poly>
+                            <point x="0.243655" y="0.100418" />
+                            <point x="0.497462" y="0.0167364" />
+                            <point x="0.761421" y="0.0983264" />
+                            <point x="0.908629" y="0.5" />
+                            <point x="0.989848" y="0.995816" />
+                            <point x="0.497462" y="1" />
+                            <point x="0.269036" y="0.889121" />
+                            <point x="0.116751" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="EURIDICE" sid="927393925280501">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="seguindo" sid="947025411525665" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Platform" sid="923343443618639">
+                    <behavior id="Platform" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="parado" pingpong="0" repeatcount="1" repeatto="0" sid="466532379148404" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (4).png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.5" y="0.0121212" />
+                            <point x="1" y="0" />
+                            <point x="1" y="0.5" />
+                            <point x="1" y="1" />
+                            <point x="0.5" y="1" />
+                            <point x="0" y="1" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+                <animation framecount="3" loop="1" name="andando" pingpong="0" repeatcount="1" repeatto="0" sid="738204678144951" speed="3">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (5).png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.606345" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                            <point x="0.689962" y="1" />
+                            <point x="0.49697" y="0.993958" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0.553177" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (6).png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.606345" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                            <point x="0.689962" y="1" />
+                            <point x="0.49697" y="0.993958" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0.553177" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (7).png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.606345" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                            <point x="0.689962" y="1" />
+                            <point x="0.49697" y="0.993958" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0.553177" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+                <animation framecount="2" loop="0" name="pulando" pingpong="0" repeatcount="1" repeatto="0" sid="984889439201117" speed="3">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (8).png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.590756" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                            <point x="0.806325" y="1" />
+                            <point x="0.497006" y="1" />
+                            <point x="0.352264" y="1" />
+                            <point x="0" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (9).png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.590756" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                            <point x="0.806325" y="1" />
+                            <point x="0.497006" y="1" />
+                            <point x="0.352264" y="1" />
+                            <point x="0" y="1" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="objetivo1" sid="616298198815953">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="VIDA" sid="718202221938010">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Anchor" sid="130710027155670">
+                    <behavior id="Anchor" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="794054441061035" speed="0">
+                    <frame duration="1" hotspotX="0.501408" hotspotY="0.508197">
+                        <collision-poly>
+                            <point x="0.121951" y="0.123457" />
+                            <point x="0.5" y="0.259259" />
+                            <point x="0.902439" y="0.0987654" />
+                            <point x="0.865854" y="0.493827" />
+                            <point x="0.719512" y="0.716049" />
+                            <point x="0.5" y="0.91358" />
+                            <point x="0.304878" y="0.691358" />
+                            <point x="0.158537" y="0.493827" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.501408" hotspotY="0.508197" original-source="C:\Users\Usuario\Downloads\image-removebg-preview.png">
+                        <collision-poly>
+                            <point x="0.042735" y="0.12605" />
+                            <point x="0.290598" y="0.495798" />
+                            <point x="0.102564" y="0.697479" />
+                            <point x="0.0541311" y="0.495798" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.501408" hotspotY="0.508197" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (1).png">
+                        <collision-poly>
+                            <point x="0.121951" y="0.123457" />
+                            <point x="0.5" y="0.259259" />
+                            <point x="0.902439" y="0.0987654" />
+                            <point x="0.865854" y="0.493827" />
+                            <point x="0.719512" y="0.716049" />
+                            <point x="0.5" y="0.91358" />
+                            <point x="0.304878" y="0.691358" />
+                            <point x="0.158537" y="0.493827" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.501408" hotspotY="0.508197" original-source="C:\Users\Usuario\Downloads\image-removebg-preview (2).png">
+                        <collision-poly>
+                            <point x="0.121951" y="0.123457" />
+                            <point x="0.5" y="0.259259" />
+                            <point x="0.902439" y="0.0987654" />
+                            <point x="0.865854" y="0.493827" />
+                            <point x="0.719512" y="0.716049" />
+                            <point x="0.5" y="0.91358" />
+                            <point x="0.304878" y="0.691358" />
+                            <point x="0.158537" y="0.493827" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="zonaMorte" sid="946187455760870">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="427937697166170" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="FUNDO3" sid="747868626524818">
+            <plugin id="TiledBg" />
+            <texture original-source="C:\Users\Usuario\Downloads\ChatGPT Image 18 de set. de 2026, 16_33_53.png" />
+        </object-type>
+        <object-type name="Audio" sid="379847811754677">
+            <plugin id="Audio" />
+        </object-type>
+        <object-type name="colisaoPlataformaTres" sid="604944623659982">
+            <plugin id="Tilemap" />
+            <behaviors>
+                <behavior-type name="Solid" sid="153295631195023">
+                    <behavior id="solid" />
+                </behavior-type>
+            </behaviors>
+            <texture />
+            <tiles />
+        </object-type>
+        <object-type name="paradaEuridice" sid="423474172218223">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Fade" sid="153532360599547">
+                    <behavior id="Fade" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="770582733284575" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="FUNDO_FASE2" sid="941526814196626">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="805668715339781" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.500453" original-source="C:\Users\Usuario\Downloads\WhatsApp Image 2026-09-07 at 18.27.45 (1).jpeg" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="seta" sid="643061531778065">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="tecla" sid="682966144519513" type="number" />
+                <instance-variable name="hitTime" sid="427210948398736" type="number" />
+                <instance-variable name="julgada" sid="621325989185763" type="number" />
+                <instance-variable name="atraso" sid="591014177621582" type="number" />
+                <instance-variable name="dif" sid="775204233704854" type="number" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="176801821153423" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="receptor" sid="665124544051861">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="tecla" sid="110305806838120" type="number" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="766860601261842" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="caixaDialogo" sid="601357800626293">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="604321504505235" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="barraFundo" sid="249038253986202">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="974157689770500" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="barraComocao" sid="646642760842910">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="240992755421940" speed="0">
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="marcaMeta" sid="386088576771086">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="454852929308156" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="txtFala" sid="247248697213069">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="txtDica" sid="600688149081750">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="txtPontos" sid="613995211084771">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="txtCombo" sid="892364321510820">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="txtJulgamento" sid="518942589618142">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="txtAviso" sid="431913962229583">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="txtRotuloComocao" sid="587221961618955">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="saidaLuz" sid="689101300874979">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="559736315928092" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="caixaPensamento" sid="142231534526793">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="294298475520134" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="escuridao" sid="811365729573196">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="463630008995496" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="txtFinalFrase" sid="661568566583768">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="txtFim" sid="122770161406643">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="txtFimSub" sid="536099073766155">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="menuFundo" sid="207814338729391">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="149778470484237" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="menuOrfeu" sid="176553029887840">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="701706818210319" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="menuEuridice" sid="818301509330672">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="114457204457067" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="menuFlor" sid="745874375923198">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="582637838449753" speed="0">
+                    <frame duration="1" hotspotX="0.509434" hotspotY="1" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="menuOpcCantar" sid="634407856559990">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="119632529048157" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="menuOpcComo" sid="563172493585747">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="529671672206618" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="menuSeletorEsq" sid="812541868490801">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="886934996846382" speed="0">
+                    <frame duration="1" hotspotX="1" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="menuSeletorDir" sid="442393824326554">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="488693308938732" speed="0">
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="menuPainel" sid="185980893184664">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="423631524119710" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="txtComoJogar" sid="565364614480162">
+            <plugin id="Text" />
+        </object-type>
+    </object-folder>
+    <families />
+    <layout-folder>
+        <layout>Menu.xml</layout>
+        <layout>Layout 1.xml</layout>
+        <layout>Layout 2.xml</layout>
+        <layout>Layout 3.xml</layout>
+    </layout-folder>
+    <event-folder>
+        <event-sheet>Event sheet Menu.xml</event-sheet>
+        <event-sheet>Event sheet 1.xml</event-sheet>
+        <event-sheet>Event sheet 2.xml</event-sheet>
+        <event-sheet>Event sheet 3.xml</event-sheet>
+    </event-folder>
+    <global-instances>
+        <global-instance type="Keyboard" uid="4" />
+        <global-instance type="Audio" uid="32">
+            <properties>
+                <timescale-audio>Off</timescale-audio>
+                <saveload>All</saveload>
+                <play-in-background>No</play-in-background>
+                <positioned-audio></positioned-audio>
+                <panning-model>HRTF</panning-model>
+                <distance-model>Inverse</distance-model>
+                <listener-z-height>600</listener-z-height>
+                <reference-distance>600</reference-distance>
+                <maximum-distance>10000</maximum-distance>
+                <roll-off-factor>1</roll-off-factor>
+            </properties>
+        </global-instance>
+    </global-instances>
+    <sounds-folder>
+        <file name="trilha_orfeu.ogg" />
+        <file name="musica_fase1_descida.ogg" />
+        <file name="musica_fase3_retorno.ogg" />
+        <file name="musica_fase3_duvida.ogg" />
+        <file name="musica_final_luz.ogg" />
+        <file name="sfx_corda_partida.ogg" />
+        <file name="musica_fase3_tensao.ogg" />
+    </sounds-folder>
+    <music-folder>
+        <file name="footstep_concrete_000.ogg" />
+        <file name="footstep_concrete_001.ogg" />
+        <file name="footstep_concrete_002.ogg" />
+    </music-folder>
+    <files-folder>
+        <file-folder name="Icons">
+            <file name="icon-16.png" />
+            <file name="icon-32.png" />
+            <file name="icon-114.png" />
+            <file name="icon-128.png" />
+            <file name="icon-256.png" />
+            <file name="loading-logo.png" />
+        </file-folder>
+    </files-folder>
+</c2project>
